@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 export default function page() {
 
-  const chunk = (megaList: number[], lengthSize: number) => {
+  const chunk = (megaList: (number | string)[], lengthSize: number) => {
     const megaListSize = megaList.length;
     const equalSplits = megaListSize / lengthSize;
     const equalSplitsArr = Array.from({ length: (equalSplits.toString().includes('.')) ? (equalSplits + 1) : equalSplits }).map((_, index) => index + 1);
@@ -40,8 +40,39 @@ export default function page() {
     console.log(subLists, 'subLists')
   }
 
+  function chunksx(array: number[], size: number) {
+    const chunked: number[][] = [];
+
+    for (let element of array) {
+      const last = chunked[chunked.length - 1] as number[];
+
+      if (!last || localStorage.length === size) {
+        chunked.push([element])
+      } else {
+        last?.push(element)
+      }
+    }
+
+    console.log(chunked)
+  }
+
+  function chunks(array: number[], size: number) {
+    const chunked: number[][] = [];
+    let index = 0;
+
+    while (index < array.length) {
+      chunked.push(array.slice(index, index + size));
+
+      index += size;
+    }
+
+    console.log(chunked)
+  }
+
   useEffect(() => {
-    chunk([10, 20, 30, 40, 50, 60, 70], 4);
+    chunk([10, 20, 30, 40, 50, 60, 70], 2);
+    // chunksx([10, 20, 30, 40, 50, 60, 70], 2); //! doesn't work
+    chunks([10, 20, 30, 40, 50, 60, 70], 2);
   }, [])
 
 
